@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Vplayer by sunny mobile</string>
+    <string name="app_short_name">Vplayer</string>
+    <string name="brand_subtitle">by sunny mobile</string>
+
+    <!-- Navigation -->
+    <string name="nav_videos">Videos</string>
+    <string name="nav_folders">Folders</string>
+    <string name="nav_audio">Audio</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Toolbar & Actions -->
+    <string name="search_hint">Search videos or audio…</string>
+    <string name="open_file">Open Any File</string>
+    <string name="open_stream">Open Network Stream</string>
+    <string name="sort">Sort</string>
+    <string name="refresh">Refresh</string>
+    <string name="grant_permission">Grant Storage Access</string>
+
+    <!-- Empty & Permission States -->
+    <string name="permission_title">Allow Media Access</string>
+    <string name="permission_message">Vplayer needs permission to find and play all video and audio files stored on your device. You can also use “Open Any File” without granting storage permission.</string>
+    <string name="empty_videos">No videos found on this device.\nTap + to open any video or stream URL.</string>
+    <string name="empty_audio">No audio files found on this device.\nTap + to open any audio file or stream URL.</string>
+    <string name="empty_folders">No media folders found yet.</string>
+    <string name="no_search_results">No matching media files found.</string>
+
+    <!-- Player Controls -->
+    <string name="cd_back">Back</string>
+    <string name="cd_play_pause">Play or pause</string>
+    <string name="cd_previous">Previous</string>
+    <string name="cd_next">Next</string>
+    <string name="cd_rewind">Rewind</string>
+    <string name="cd_forward">Forward</string>
+    <string name="cd_pip">Picture in Picture</string>
+    <string name="cd_audio_track">Audio Tracks</string>
+    <string name="cd_subtitle">Subtitles</string>
+    <string name="cd_lock">Lock Controls</string>
+    <string name="cd_unlock">Unlock Controls</string>
+    <string name="cd_rotate">Rotate Screen</string>
+    <string name="cd_aspect">Aspect Ratio</string>
+    <string name="cd_speed">Playback Speed</string>
+    <string name="cd_repeat">Repeat Mode</string>
+    <string name="cd_more">More Options</string>
+    <string name="cd_background_audio">Play in Background</string>
+    <string name="cd_close">Close</string>
+
+    <!-- PiP Actions -->
+    <string name="pip_play">Play</string>
+    <string name="pip_pause">Pause</string>
+    <string name="pip_rewind">Rewind 10s</string>
+    <string name="pip_forward">Forward 10s</string>
+    <string name="pip_not_supported">Picture-in-Picture requires Android 8.0+. Switching to background audio mode instead.</string>
+
+    <!-- Track & Menu Dialogs -->
+    <string name="select_audio_track">Select Audio Track</string>
+    <string name="select_subtitle_track">Subtitle Track</string>
+    <string name="load_external_subtitle">Load External Subtitle (.srt/.ass/.vtt)…</string>
+    <string name="disable_track">Disable</string>
+    <string name="no_audio_tracks">No selectable audio tracks detected yet.</string>
+    <string name="no_subtitle_tracks">No embedded subtitle tracks found.</string>
+    <string name="track_switched">Switched audio track: %1$s</string>
+    <string name="subtitle_switched">Subtitle: %1$s</string>
+    <string name="subtitle_loaded">Loaded external subtitle</string>
+    <string name="playback_speed_title">Playback Speed</string>
+    <string name="decoder_mode_title">Decoder Mode</string>
+    <string name="equalizer_title">Audio Equalizer</string>
+    <string name="sleep_timer_title">Sleep Timer</string>
+    <string name="audio_delay_title">Audio Delay (ms)</string>
+    <string name="subtitle_delay_title">Subtitle Delay (ms)</string>
+    <string name="more_options_title">Player Options</string>
+    <string name="stream_url_hint">https://, http://, rtsp://, rtmp://, .m3u8</string>
+    <string name="stream_invalid">Please enter a valid media URL</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Media Playback</string>
+    <string name="notification_channel_desc">Playback controls for Vplayer by sunny mobile</string>
+    <string name="action_play">Play</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_stop">Stop</string>
+
+    <!-- Settings -->
+    <string name="settings_playback_section">Playback &amp; Decoder</string>
+    <string name="settings_decoder">Hardware Decoder</string>
+    <string name="settings_decoder_sub">Switch between HW Auto, Full HW, or Software (best for rare codecs)</string>
+    <string name="settings_auto_pip">Auto Picture-in-Picture</string>
+    <string name="settings_auto_pip_sub">Enter PiP automatically when pressing Home during video playback (Android 8.0+)</string>
+    <string name="settings_resume">Resume Playback</string>
+    <string name="settings_resume_sub">Remember last played position for every video and audio file</string>
+    <string name="settings_seek_interval">Double-Tap Seek Interval</string>
+    <string name="settings_bg_audio_on_leave">Audio-only Background Mode</string>
+    <string name="settings_bg_audio_on_leave_sub">Keep playing audio when leaving the player on older Android versions without PiP</string>
+    <string name="settings_formats_title">All Supported Formats</string>
+    <string name="settings_formats_video">Video: MP4, MKV, AVI, MOV, WMV, FLV, F4V, WebM, 3GP, 3G2, TS, M2TS, MTS, VOB, MPG, MPEG, OGV, RMVB, RM, ASF, M4V, DivX, Xvid, HEVC/H.265, H.264, VP8, VP9, AV1, MPEG-2/4</string>
+    <string name="settings_formats_audio">Audio: MP3, FLAC, WAV, AAC, M4A, OGG, OGA, OPUS, WMA, APE, ALAC, AMR, AIFF, AC3, EAC3 (Dolby Digital+), DTS, TrueHD, WV, MKA, MID, MIDI</string>
+    <string name="settings_formats_sub">Subtitles: SRT, ASS, SSA, VTT, SUB/IDX, PGS, DVD Sub, Embedded MKV/MP4 tracks</string>
+    <string name="settings_formats_stream">Streams: HTTP, HTTPS, HLS (.m3u8), DASH (.mpd), RTSP, RTMP, MMS, SMB/LAN URLs</string>
+    <string name="settings_about_title">About</string>
+    <string name="settings_about_body">Vplayer by sunny mobile\nVersion 1.0.0\n\nUniversal Video &amp; Audio Player powered by LibVLC.\nSupports Multi-Audio tracks, Subtitles, Picture-in-Picture, Gestures, Equalizer, Background Audio, and Android 5.0 through Android 16+.</string>
+    <string name="settings_clear_history">Clear Resume History</string>
+    <string name="settings_clear_history_done">Resume history cleared</string>
+
+    <!-- Misc -->
+    <string name="multi_audio_badge">Multi-Audio</string>
+    <string name="playback_error">Unable to play this file. Try switching to Software Decoder in Options.</string>
+    <string name="locked_hint">Controls locked. Tap unlock icon to restore.</string>
+</resources>

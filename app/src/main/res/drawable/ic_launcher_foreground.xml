@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Sunny halo ring -->
+    <path
+        android:pathData="M54,28A26,26 0,1 1,53.99 28Z"
+        android:strokeWidth="3.5"
+        android:fillColor="#00000000">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:startX="28"
+                android:startY="28"
+                android:endX="80"
+                android:endY="80"
+                android:type="linear">
+                <item android:offset="0" android:color="#FFB347" />
+                <item android:offset="1" android:color="#FF7A18" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Glowing V + Play Prism -->
+    <path
+        android:pathData="M45,40L72,54L45,68C43.2,68.9 41,67.6 41,65.5L41,42.5C41,40.4 43.2,39.1 45,40Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="41"
+                android:startY="38"
+                android:endX="72"
+                android:endY="70"
+                android:type="linear">
+                <item android:offset="0" android:color="#FFD06B" />
+                <item android:offset="0.5" android:color="#FF8C24" />
+                <item android:offset="1" android:color="#E85D04" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

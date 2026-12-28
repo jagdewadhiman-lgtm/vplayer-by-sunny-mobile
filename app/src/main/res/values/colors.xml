@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Deep Cinema Palette with Sunny Orange Brand Accent -->
+    <color name="bg_obsidian">#0B0D12</color>
+    <color name="bg_surface">#141821</color>
+    <color name="bg_surface_elevated">#1D2330</color>
+    <color name="bg_card_stroke">#273042</color>
+
+    <color name="accent_sunny">#FF7A18</color>
+    <color name="accent_sunny_light">#FFB347</color>
+    <color name="accent_sunny_dark">#D95F06</color>
+    <color name="accent_sunny_alpha">#33FF7A18</color>
+
+    <color name="text_primary">#F5F7FA</color>
+    <color name="text_secondary">#9AA5B8</color>
+    <color name="text_muted">#667285</color>
+
+    <color name="badge_multi_audio">#2ECC71</color>
+    <color name="badge_multi_audio_bg">#262ECC71</color>
+    <color name="badge_format_bg">#26FF7A18</color>
+
+    <color name="overlay_dark">#B3000000</color>
+    <color name="overlay_scrim_top">#CC000000</color>
+    <color name="overlay_scrim_bottom">#DD000000</color>
+    <color name="divider">#1F2633</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="transparent">#00000000</color>
+</resources>

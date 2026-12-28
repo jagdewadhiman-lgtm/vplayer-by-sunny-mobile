@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Network & Streaming (HTTP/HTTPS/HLS/DASH/RTSP/RTMP/MMS) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Android 5.0 - 12 (API 21 - 32) Storage Access -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+
+    <!-- Android 13+ (API 33+) Granular Media Permissions -->
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Android 14+ (API 34+) Partial Selected Media Access -->
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+
+    <!-- Keep screen/CPU awake during playback & background audio service -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+
+    <!-- Optional hardware features (don't block devices without them) -->
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="false" />
+    <uses-feature
+        android:name="android.software.leanback"
+        android:required="false" />
+
+    <application
+        android:name=".VplayerApp"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Vplayer"
+        android:usesCleartextTraffic="true"
+        android:requestLegacyExternalStorage="true"
+        android:hardwareAccelerated="true"
+        android:largeHeap="true"
+        tools:targetApi="35">
+
+        <!-- Main Library Browser Activity -->
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.Vplayer"
+            android:windowSoftInputMode="adjustPan">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Dedicated Universal Video & Audio Player with PiP and Multi-Audio -->
+        <activity
+            android:name=".ui.PlayerActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:supportsPictureInPicture="true"
+            android:resizeableActivity="true"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboardHidden|keyboard|navigation"
+            android:theme="@style/Theme.Vplayer.Player"
+            android:parentActivityName=".ui.MainActivity">
+
+            <!-- Open ANY video/* or audio/* intent -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+                <data android:mimeType="video/*" />
+                <data android:mimeType="audio/*" />
+            </intent-filter>
+
+            <!-- Streaming protocols (RTSP, RTMP, MMS) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="rtsp" />
+                <data android:scheme="rtmp" />
+                <data android:scheme="mms" />
+                <data android:scheme="mmsh" />
+            </intent-filter>
+
+            <!-- Fallback by extension for containers Android marks as application/octet-stream -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:host="*" />
+                <data android:mimeType="*/*" />
+                <data android:pathPattern=".*\.mkv" />
+                <data android:pathPattern=".*\.MKV" />
+                <data android:pathPattern=".*\.avi" />
+                <data android:pathPattern=".*\.AVI" />
+                <data android:pathPattern=".*\.flv" />
+                <data android:pathPattern=".*\.wmv" />
+                <data android:pathPattern=".*\.rmvb" />
+                <data android:pathPattern=".*\.rm" />
+                <data android:pathPattern=".*\.vob" />
+                <data android:pathPattern=".*\.ts" />
+                <data android:pathPattern=".*\.m2ts" />
+                <data android:pathPattern=".*\.mts" />
+                <data android:pathPattern=".*\.webm" />
+                <data android:pathPattern=".*\.mov" />
+                <data android:pathPattern=".*\.mpg" />
+                <data android:pathPattern=".*\.mpeg" />
+                <data android:pathPattern=".*\.ogv" />
+                <data android:pathPattern=".*\.3gp" />
+                <data android:pathPattern=".*\.3g2" />
+                <data android:pathPattern=".*\.asf" />
+                <data android:pathPattern=".*\.m4v" />
+                <data android:pathPattern=".*\.f4v" />
+                <data android:pathPattern=".*\.divx" />
+                <data android:pathPattern=".*\.flac" />
+                <data android:pathPattern=".*\.ape" />
+                <data android:pathPattern=".*\.alac" />
+                <data android:pathPattern=".*\.wma" />
+                <data android:pathPattern=".*\.ac3" />
+                <data android:pathPattern=".*\.eac3" />
+                <data android:pathPattern=".*\.dts" />
+                <data android:pathPattern=".*\.opus" />
+                <data android:pathPattern=".*\.ogg" />
+                <data android:pathPattern=".*\.oga" />
+                <data android:pathPattern=".*\.m4a" />
+                <data android:pathPattern=".*\.aac" />
+                <data android:pathPattern=".*\.amr" />
+                <data android:pathPattern=".*\.wav" />
+                <data android:pathPattern=".*\.aiff" />
+                <data android:pathPattern=".*\.mp3" />
+                <data android:pathPattern=".*\.mid" />
+                <data android:pathPattern=".*\.midi" />
+                <data android:pathPattern=".*\.wv" />
+                <data android:pathPattern=".*\.mka" />
+            </intent-filter>
+        </activity>
+
+        <!-- Background Audio Playback Service (Android 5.0 - 16) -->
+        <service
+            android:name=".service.AudioPlaybackService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="android.intent.action.MEDIA_BUTTON" />
+            </intent-filter>
+        </service>
+
+        <!-- Support hardware headset & Bluetooth media buttons -->
+        <receiver
+            android:name="androidx.media.session.MediaButtonReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MEDIA_BUTTON" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+
+</manifest>
