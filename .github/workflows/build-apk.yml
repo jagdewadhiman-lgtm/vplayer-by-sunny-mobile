@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -40,6 +43,7 @@ jobs:
         run: |
           set -o pipefail
           gradle assembleDebug --no-daemon --stacktrace 2>&1 | tee build.log
+          cp app/build/outputs/apk/debug/app-debug.apk Vplayer-by-sunny-mobile-libvlc.apk
 
       - name: Upload Build Log (on failure)
         if: failure()
@@ -50,12 +54,26 @@ jobs:
           if-no-files-found: ignore
 
       - name: Show APK info
-        run: ls -lh app/build/outputs/apk/debug/
+        run: ls -lh Vplayer-by-sunny-mobile-libvlc.apk
 
-      - name: Upload Vplayer APK
+      - name: Upload Vplayer APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: Vplayer-by-sunny-mobile-libvlc-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: Vplayer-by-sunny-mobile-libvlc.apk
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish Direct Download Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.1.0
+          name: Vplayer by sunny mobile v1.1.0 (LibVLC)
+          body: |
+            Universal Android Video & Audio Player powered by **LibVLC 3.6.5**.
+            - Plays virtually ALL video & audio formats (MKV, AVI, FLV, WMV, RMVB, VOB, MP4, WebM, AC3, DTS, EAC3, FLAC, APE, WMA, etc.)
+            - Multi-Audio track switching & external subtitles (.srt/.ass/.vtt)
+            - Picture-in-Picture (PiP) mode with live controls (Android 8.0+)
+            - Audio & Volume Boost up to 200%
+            - Compatible with Android 5.0 (API 21) through Android 16+
+          files: Vplayer-by-sunny-mobile-libvlc.apk
